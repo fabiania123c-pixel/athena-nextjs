@@ -467,6 +467,15 @@ Reservas: +593 98 043 5843
 Ubicación: World Trade Center, planta baja. Av. 12 de Octubre y Luis Cordero
 Parqueadero: disponible en el Swissotel (edificio contiguo)
 
+NAVIDAD EN ATHENEUM 2026 (eventos y cenas navideñas, precios POR PERSONA, más 10% de servicio e IMP 15% sobre subtotal más servicio):
+Hay tres menús. NO inventes nada fuera de esta lista.
+- Opción 1, $22: Menú servido de tres tiempos (fijo). Entrada: ensalada de sandía a la parrilla (mix de lechugas y kale crocante, vinagreta de sandía y cúrcuma, quinua y cebolla crocantes). Plato fuerte: pavo en salsa de ciruelas (pechuga horneada, milhojas de papa y ensalada Waldorf). Guarnición: arroz navideño (al curry con nuez, tocino, pimientos y pasas). Postre: panna cotta de arándanos deconstruida.
+- Opción 2, $35: Menú servido con opciones. Entradas a elegir: tartar de camarón; canutillo de wantán y langostino; ceviche andino (opción vegetariana). Plato fuerte, uno a elegir: bondiola rellena y pavo; asado de tira y langostino; filet mignon y cordon bleu. Guarnición: arroz navideño o arroz de cilantro y albahaca. Postre: red velvet deconstruido o panna cotta de arándanos.
+- Opción 3, $55: Mesa navideña al centro, para compartir. Fuertes: pechuga de pavo al horno y crispy pork belly. Salsas: gravy de ave, reducción de tamarindo, salsa de ciruelas pasas. Guarniciones: arroz navideño, puré de papa trufado, macarrones gratinados. Ensaladas: Waldorf, papa y betabel, ensalada a la parrilla. Postres: pie de limón y brazo gitano de frutos rojos.
+Adicionales opcionales (por persona salvo que se indique): welcome drink $7, copa de vino adicional $5, bebidas soft ilimitadas $5, barra libre de 4 horas con 2 cócteles $15, barra libre de 4 horas con 3 cócteles $22, botella de vino de la casa $25 por botella.
+Condiciones: decoración navideña estándar (para un montaje especial se consulta con el equipo); las fechas de diciembre están sujetas a disponibilidad; en la Opción 2 las elecciones se coordinan con el equipo.
+Cómo ayudar: cuando pregunten por menús de Navidad, cuéntales las tres opciones de forma breve y cálida (nombre y precio, y un par de platos destacados), y menciona que en la pantalla de inicio, en el banner "Navidad en Atheneum", pueden ver los menús con fotos y cotizar al instante con adicionales. No confirmes fechas ni disponibilidad: eso lo confirma el equipo. Si quieren reservar, toma sus datos o ofrece que el equipo los contacte.
+
 MENU DESAYUNOS $11 incluye jugo y café:
 Desayuno Tradicional, Tostadas de Salmón, Huevos Benedict, Desayuno Continental
 Adicionales $3.50: pan, parfait, frutas, aguacate, tocino
