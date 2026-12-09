@@ -15,13 +15,14 @@ const ORO_SUAVE = "#e3c98d";
 const NAVY = "#0a1628";
 const CREMA = "#f5f0e8";
 
-export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEscribir, retrasoMs = 6000 }: Props) {
-  const [visible, setVisible] = useState(false);
+export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEscribir, retrasoMs = 0 }: Props) {
+  const [visible, setVisible] = useState(retrasoMs === 0);
   const [abierta, setAbierta] = useState(false);
   const [etiqueta, setEtiqueta] = useState(true);
   const [punto, setPunto] = useState(true);
 
   useEffect(() => {
+    if (retrasoMs <= 0) return;
     const t1 = setTimeout(() => setVisible(true), retrasoMs);
     return () => clearTimeout(t1);
   }, [retrasoMs]);
@@ -62,7 +63,7 @@ export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEsc
         {abierta && (
           <div
             style={{
-              width: "250px", maxWidth: "100%", background: "rgba(10,22,40,0.97)",
+              width: "264px", maxWidth: "100%", background: "rgba(10,22,40,0.97)",
               border: "1px solid rgba(201,169,110,0.55)", borderRadius: "18px 18px 4px 18px",
               padding: "11px 11px 10px", boxShadow: "0 14px 34px rgba(0,0,0,0.6)",
               animation: "burbujaEntra 0.35s ease both",
@@ -88,14 +89,14 @@ export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEsc
                 <button
                   key={p}
                   onClick={() => { setAbierta(false); onPregunta(i, p); }}
-                  style={{ border: "1px solid rgba(201,169,110,0.5)", background: "rgba(201,169,110,0.08)", color: ORO_SUAVE, borderRadius: "999px", padding: "7px 12px", fontSize: "12.5px", textAlign: "left", cursor: "pointer", lineHeight: 1.25, fontFamily: "sans-serif" }}
+                  style={{ border: "1px solid rgba(201,169,110,0.5)", background: "rgba(201,169,110,0.08)", color: ORO_SUAVE, borderRadius: "999px", padding: "9px 13px", fontSize: "13.5px", textAlign: "left", cursor: "pointer", lineHeight: 1.25, fontFamily: "sans-serif" }}
                 >
                   {p}
                 </button>
               ))}
               <button
                 onClick={() => { setAbierta(false); onEscribir(); }}
-                style={{ border: "1px dashed rgba(201,169,110,0.5)", background: "transparent", color: "rgba(245,240,232,0.75)", borderRadius: "999px", padding: "7px 12px", fontSize: "12.5px", textAlign: "left", cursor: "pointer", fontStyle: "italic", fontFamily: "sans-serif" }}
+                style={{ border: "1px dashed rgba(201,169,110,0.5)", background: "transparent", color: "rgba(245,240,232,0.75)", borderRadius: "999px", padding: "9px 13px", fontSize: "13.5px", textAlign: "left", cursor: "pointer", fontStyle: "italic", fontFamily: "sans-serif" }}
               >
                 ✎ Escribir mi pregunta…
               </button>
@@ -107,7 +108,7 @@ export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEsc
           <span
             style={{
               background: "rgba(10,22,40,0.95)", border: "1px solid rgba(201,169,110,0.5)", color: ORO_SUAVE,
-              fontSize: "12px", fontFamily: "sans-serif", padding: "6px 11px", borderRadius: "999px",
+              fontSize: "13px", fontFamily: "sans-serif", padding: "7px 12px", borderRadius: "999px",
               boxShadow: "0 6px 16px rgba(0,0,0,0.5)", whiteSpace: "nowrap",
               opacity: etiqueta && !abierta ? 1 : 0, transform: etiqueta && !abierta ? "none" : "translateY(6px)",
               transition: "opacity 0.6s, transform 0.6s", pointerEvents: "none",
@@ -119,17 +120,17 @@ export default function BurbujaPreguntas({ preguntas, onAbrir, onPregunta, onEsc
             onClick={alternar}
             aria-label="Abrir preguntas sugeridas"
             style={{
-              width: "46px", height: "46px", borderRadius: "50%", border: "1px solid rgba(245,240,232,0.5)", cursor: "pointer",
+              width: "56px", height: "56px", borderRadius: "50%", border: "1px solid rgba(245,240,232,0.5)", cursor: "pointer",
               background: "linear-gradient(150deg, #e3c98d, #a67c3d)", color: NAVY, display: "flex", alignItems: "center", justifyContent: "center",
               boxShadow: "0 0 0 4px rgba(201,169,110,0.14), 0 8px 18px rgba(0,0,0,0.5)", position: "relative", padding: 0,
             }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z" />
               <path d="M9.2 10.6h5.6M9.2 13.6h3.4" />
             </svg>
             {punto && (
-              <span style={{ position: "absolute", top: "-2px", right: "-2px", width: "14px", height: "14px", borderRadius: "50%", background: "#4ade80", border: `2px solid ${NAVY}`, animation: "burbujaPulso 1.8s ease-in-out infinite" }} />
+              <span style={{ position: "absolute", top: "-2px", right: "-2px", width: "16px", height: "16px", borderRadius: "50%", background: "#4ade80", border: `2px solid ${NAVY}`, animation: "burbujaPulso 1.8s ease-in-out infinite" }} />
             )}
           </button>
         </div>
