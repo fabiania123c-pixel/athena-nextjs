@@ -2,6 +2,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+// Modelo configurable: cambiar ANTHROPIC_MODEL en Vercel evita redeploy si se retira uno.
+const MODELO = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+
 const supabase = createClient(
   process.env.SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_KEY!
@@ -551,7 +554,7 @@ REGLAS ABSOLUTAS — NUNCA VIOLAR:
     });
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: MODELO,
       max_tokens: 2048,
       system: ATHENA_SYSTEM_PROMPT,
       messages: messages,
@@ -599,7 +602,7 @@ REGLAS ABSOLUTAS — NUNCA VIOLAR:
 
     if (isFinalMessage) {
       const extractionResponse = await client.messages.create({
-        model: "claude-sonnet-4-5",
+        model: MODELO,
         max_tokens: 500,
         system: `Eres un extractor de datos. Responde SOLO con JSON válido sin markdown ni texto extra.
 {
