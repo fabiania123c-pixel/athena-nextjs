@@ -560,8 +560,11 @@ REGLAS ABSOLUTAS — NUNCA VIOLAR:
       messages: messages,
     });
 
-    let athenaMessage =
-      response.content[0].type === "text" ? response.content[0].text : "";
+    // Los modelos nuevos pueden devolver bloques que no son texto (p. ej. razonamiento) antes de la respuesta.
+    let athenaMessage = response.content
+      .filter((b): b is Extract<typeof b, { type: "text" }> => b.type === "text")
+      .map((b) => b.text)
+      .join("");
 
     // Extraer opciones clickeables [OPCIONES: a | b | c] y limpiar el texto
     let opciones: string[] = [];
@@ -630,9 +633,10 @@ Si no existe usa "No especificado".`,
 
       try {
         const extractedText =
-          extractionResponse.content[0].type === "text"
-            ? extractionResponse.content[0].text
-            : "{}";
+          extractionResponse.content
+            .filter((b): b is Extract<typeof b, { type: "text" }> => b.type === "text")
+            .map((b) => b.text)
+            .join("") || "{}";
         const cleanText = extractedText
           .replace(/```json/g, "")
           .replace(/```/g, "")
