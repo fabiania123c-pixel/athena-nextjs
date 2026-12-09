@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import NavidadMenu from "./NavidadMenu";
+import BurbujaPreguntas from "./BurbujaPreguntas";
 
 interface Message {
   role: "user" | "assistant";
@@ -1231,11 +1232,11 @@ export default function AthenaChat() {
     ]);
   };
 
-  const sendMessage = async (messageToSend?: string) => {
+  const sendMessage = async (messageToSend?: string, base?: Message[]) => {
     const content = messageToSend || input;
     if (!content.trim() || isLoading) return;
     const userMessage: Message = { role: "user", content };
-    const newMessages = [...messages, userMessage];
+    const newMessages = [...(base ?? messages), userMessage];
     setMessages(newMessages);
     if (!messageToSend) setInput("");
     setIsLoading(true);
@@ -1255,6 +1256,29 @@ export default function AthenaChat() {
       }
     } catch (error) { console.error("Error:", error); }
     setIsLoading(false);
+  };
+
+  const BURBUJA_PREGUNTAS = [
+    "¿Qué menús de Navidad tienen?",
+    "¿Dónde están ubicados y tienen parqueadero?",
+    "¿Cuáles son los horarios de atención?",
+  ];
+
+  const handleBurbujaPregunta = (i: number, texto: string) => {
+    registrarEvento(conversacionId, `burbuja_p${i + 1}`);
+    const base: Message[] = [
+      { role: "user", content: "hola", hidden: true },
+      { role: "assistant", content: "Hola, soy Athena. ¿En qué puedo ayudarte hoy?" },
+    ];
+    setPantalla("chat");
+    setMessages(base);
+    sendMessage(texto, base);
+  };
+
+  const handleBurbujaEscribir = () => {
+    registrarEvento(conversacionId, "burbuja_escribir");
+    handleMasInfo();
+    setTimeout(() => inputRef.current?.focus(), 150);
   };
 
   const handleSelectOption = (opcion: QuoteOption, numero: number) => {
@@ -1402,6 +1426,12 @@ export default function AthenaChat() {
           <div style={{ ...footerStyle, letterSpacing: "0.16em" }}>ATHENEUM · WORLD TRADE CENTER · QUITO</div>
         </div>
 
+        <BurbujaPreguntas
+          preguntas={BURBUJA_PREGUNTAS}
+          onAbrir={() => registrarEvento(conversacionId, "burbuja_abrir")}
+          onPregunta={handleBurbujaPregunta}
+          onEscribir={handleBurbujaEscribir}
+        />
         <style>{`@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} } html, body { margin: 0; padding: 0; }`}</style>
       </div>
     );
